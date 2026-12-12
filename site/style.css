@@ -1,0 +1,166 @@
+:root {
+  --line: #dfe4ea;
+  --ink: #2d3436;
+  --muted: #636e72;
+  --accent: #6c5ce7;
+  --accent-ink: #fff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color: var(--ink);
+  background: #f5f6fa;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 22px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+h1 { font-size: 20px; margin: 0; }
+.badge { padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+.badge.reading { background: #e8f0fe; color: #1a73e8; }
+.badge.official { background: #e6f4ea; color: #188038; }
+.badge.error { background: #fce8e6; color: #d93025; }
+
+main {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 14px;
+  padding: 14px;
+  align-items: start;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.panel h2 { font-size: 15px; margin: 0 0 10px; }
+#sourcePanel { grid-column: 1; }
+#boardPanel { grid-column: 2; grid-row: span 2; }
+#countPanel { grid-column: 1; }
+#logPanel { grid-column: 1 / -1; }
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 8px 0;
+}
+label { font-size: 13px; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; }
+input[type="number"] { width: 72px; }
+input[type="text"] { width: 180px; }
+input, select, button, textarea {
+  font: inherit;
+  font-size: 13px;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+}
+input[type="color"] { padding: 1px 2px; width: 42px; height: 30px; }
+input[type="file"] { max-width: 220px; }
+button { cursor: pointer; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+textarea {
+  width: 100%;
+  height: 130px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+  resize: vertical;
+}
+.progress {
+  height: 8px;
+  background: #eef1f5;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+#progressBar { height: 100%; width: 0%; background: var(--accent); transition: width .1s; }
+.muted { color: var(--muted); font-size: 12px; margin-top: 6px; }
+
+#boardWrap {
+  overflow: auto;
+  max-height: 70vh;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  display: inline-block;
+}
+#board { display: block; cursor: pointer; }
+#selPanel { margin-top: 10px; }
+#selInfo { font-size: 13px; margin-bottom: 6px; }
+.warn {
+  background: #fdf3e0;
+  border: 1px solid #f0c36d;
+  color: #8a5a00;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  margin: 6px 0;
+}
+.hidden { display: none; }
+.sw {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  border: 1px solid rgba(0,0,0,.2);
+  vertical-align: -2px;
+}
+
+.tag {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e8f0fe;
+  color: #1a73e8;
+}
+.tag.ok { background: #e6f4ea; color: #188038; }
+.tag.bad { background: #fce8e6; color: #d93025; }
+#countTable { width: 100%; border-collapse: collapse; font-size: 13px; }
+#countTable th, #countTable td {
+  text-align: left;
+  padding: 4px 6px;
+  border-bottom: 1px solid #eef1f5;
+}
+#countTable td.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+#errBox {
+  background: #fce8e6;
+  border: 1px solid #f5a39d;
+  color: #b3261e;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 13px;
+  margin-bottom: 8px;
+  white-space: pre-wrap;
+}
+#log {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+  max-height: 180px;
+  overflow: auto;
+  line-height: 1.6;
+}
+#log .err { color: #d93025; }
+#log .warnline { color: #8a5a00; }
+#log .ok { color: #188038; }
+
+@media (max-width: 1000px) {
+  main { grid-template-columns: 1fr; }
+  #sourcePanel, #boardPanel, #countPanel, #logPanel { grid-column: 1; }
+}

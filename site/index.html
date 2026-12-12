@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>拼豆图纸试算台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🧶 拼豆图纸试算台</h1>
+  <div id="statusBadge" class="badge reading">读取中 · 试算</div>
+</header>
+<main>
+  <section class="panel" id="sourcePanel">
+    <h2>图纸来源（UTF-8 SVG）</h2>
+    <div class="row">
+      <input type="file" id="fileInput" accept=".svg,image/svg+xml">
+      <button id="btnSample">加载示例</button>
+      <button id="btnUseText">使用下方文本</button>
+    </div>
+    <textarea id="srcText" spellcheck="false" placeholder="在此粘贴 SVG 文本，或选择文件…"></textarea>
+    <div class="row">
+      <label>每次读取
+        <select id="chunkSel">
+          <option value="1">1 字节（逐字节）</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="8">8</option>
+          <option value="16">16</option>
+          <option value="64">64</option>
+          <option value="256" selected>256</option>
+          <option value="1024">1024</option>
+          <option value="0">整块读入</option>
+        </select>
+      </label>
+      <label>自定义块长 <input type="number" id="chunkNum" min="1" placeholder="留空用左边"></label>
+      <label>每拍块数 <input type="number" id="speedNum" value="4" min="1" max="1000"></label>
+    </div>
+    <div class="row">
+      <label>画布 <input type="number" id="inW" value="48" min="1" max="400"> ×
+        <input type="number" id="inH" value="48" min="1" max="400"> 格</label>
+      <button id="btnStart" class="primary">开始</button>
+      <button id="btnStep">单步</button>
+      <button id="btnReset">重置</button>
+    </div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <div id="progressText" class="muted">未加载图纸</div>
+  </section>
+
+  <section class="panel" id="boardPanel">
+    <h2>画布（点击格子选中矩形）</h2>
+    <div id="boardWrap"><canvas id="board"></canvas></div>
+    <div id="selPanel">
+      <div id="selInfo">未选中格子（点击画布选择）</div>
+      <div id="warnCovered" class="warn hidden">⚠ 该格已被别的矩形盖住：换色只作用于最初选中的矩形，不会改到新矩形。</div>
+      <div class="row">
+        <input type="color" id="newColor" value="#ff8800">
+        <input type="text" id="newColorText" placeholder="或输入颜色，如 #e74c3c / red">
+        <button id="btnConfirm" class="primary" disabled>确认换色</button>
+        <button id="btnCancelSel" disabled>取消选中</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="countPanel">
+    <h2>豆子统计 <span id="countStatus" class="tag">试算</span></h2>
+    <table id="countTable">
+      <thead><tr><th>颜色</th><th>色值</th><th>颗数</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div id="totalRow" class="muted">合计 0 颗</div>
+  </section>
+
+  <section class="panel" id="logPanel">
+    <h2>日志</h2>
+    <div id="errBox" class="hidden"></div>
+    <div id="log"></div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

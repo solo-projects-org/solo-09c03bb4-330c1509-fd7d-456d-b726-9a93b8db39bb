@@ -1,0 +1,9 @@
+.git
+tests
+node_modules
+package.json
+package-lock.json
+README.md
+docker-compose.yml
+Dockerfile
+.dockerignore
